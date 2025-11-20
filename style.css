@@ -290,7 +290,6 @@ h1, h2, h3, h4, h5, h6{
 
 }
 
-/* --- MOBILT DESIGN TIL OM-SIDEN --- */
 @media (max-width: 768px) {
 
  
@@ -321,6 +320,11 @@ h1, h2, h3, h4, h5, h6{
     max-width: 100%;      
     text-align: center;
     padding: 0 1em;
+  }
+
+  .h1-om {
+    padding: 0.5em 1em;
+    text-align: left;
   }
 }
 
