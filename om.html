@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>om</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="om">
+
+    <!--Header med logo, hamburger menu og side titel-->
+     <header class="site-header">
+        <div class="header-container">
+      <img src="img/logo-gennemsigtig.png" alt="Virksomhedslogo" class="site-logo">
+        <h1 class="site-name">
+            <a href="index.html">Tråd for Tråd</a>
+        </h1>
+
+        <!-- Hamburger-knap (label styrer checkbox) -->
+            <button id="menu-toggle" class="menu-icon" aria-expanded="false" aria-controls="primary-nav" aria-label="Åbn navigation">
+             &#9776;
+            </button>
+
+            <nav id="primary-nav" class="navbar" role="navigation" aria-label="Primær navigation">
+                <a href="index.html" aria-current="page">Forside</a>
+                <a href="om.html">Om tøjindustrien</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+
+         </div>
+      </header>
+
+<main id="maincontent">
+
+      <section class="hero">
+            <img src="img/tøjaffald.jpg" alt="Tøj som affald">
+        </section>
+
+    <h1 class="h1-om">Hvad koster dit tøj - når miljøet betaler prisen?</h1>
+
+    <p class="om-tekst">Tøjindustrien er blandt de mest forurenende brancher i verden. Hvert år produceres der millioner af tons tøj, som kræver enorme mængder vand, energi og kemikalier. En enkelt bomulds-T-shirt kan bruge over 2.700 liter vand at fremstille - det svarer til, hvad én person drikker på næsten tre år. Samtidig udledes der store mængder CO₂ under både dyrkning, farvning og transport.
+</p>
+
+<img class="img-om" src="img/toej-smidt-ud-og-braendt-alicante-spanien02.jpg" alt="Tøjaffald, der bliver smidt ud og brændt">
+
+<p class="om-tekst">
+Men miljøbelastningen stopper ikke der. Meget tøj bliver hurtigt kasseret - ofte efter få ganges brug - og ender på forbrændingen eller som affald i lande langt fra vores eget. De syntetiske materialer, som mange tekstiler består af, udleder mikroplast, hver gang vi vasker dem.
+Når vi forlænger tøjets levetid, mindsker vi behovet for ny produktion. Små handlinger som at lappe et hul, sy en knap i eller give tøjet nyt liv gennem redesign gør en større forskel, end de fleste tror.</p>
+
+<h2>"Det mest bæredygtige stykke tøj er det, du allerede ejer" </h2>
+
+<div class="container-wrapper-om"> 
+
+    <div class="om-img">
+        <img src="img/nytliv03.webp" alt="Tøj, der er blevet repareret for nyt liv">
+    </div>
+
+    <div class="om-text">
+        <p>Hos Tråd for Tråd arbejder vi for at lære dig, hvordan du kan bruge det tøj, du allerede har. Vi lærer dig at reparere og upcycle dit tøj, så det får nyt liv.</p>
+        <a href="#">Find et kursus nær dig</a>
+    </div>
+
+</div>
+
+</main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+  <div class="footer-content">
+
+     <address>
+      <strong>Tråd for tråd</strong><br>
+      Tøjvænget 3<br>
+      7680 Trøjerup<br>
+      Danmark
+    </address>
+
+    <div class="footer-icons">
+      <img src="img/FB.png" alt="Facebook logo">
+      <img src="img/IG.png" alt="Instagram logo">
+      <img src="img/Twitter.png" alt="Twitter logo">
+    </div>
+
+  </div>
+</footer>
+
+<script>
+(function(){
+  const btn = document.getElementById('menu-toggle');
+  const nav = document.getElementById('primary-nav');
+
+  if (!btn || !nav) return;
+
+  btn.addEventListener('click', function () {
+    const expanded = this.getAttribute('aria-expanded') === 'true';
+    this.setAttribute('aria-expanded', String(!expanded));
+    nav.classList.toggle('open');
+
+    if (!expanded) {
+      const firstLink = nav.querySelector('a');
+      if (firstLink) firstLink.focus();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!nav.classList.contains('open')) return;
+    if (e.target === btn || nav.contains(e.target)) return;
+    nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  });
+})();
+</script>
+
+</body>
+</html>

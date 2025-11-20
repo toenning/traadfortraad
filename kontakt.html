@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontaktform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="kontakt">
+    <a class="skip-link visually-hidden" href="#maincontent">Hop til indhold</a>
+
+    <!--Header med logo, hamburger menu og side titel-->
+     <header class="site-header">
+        <div class="header-container">
+        <img src="img/logo-gennemsigtig.png" alt="Virksomhedslogo" class="site-logo">
+        <h1 class="site-name">
+            <a href="index.html">Tråd for Tråd</a>
+        </h1>
+
+        <!-- Hamburger-knap (label styrer checkbox) -->
+        <button id="menu-toggle" class="menu-icon" aria-expanded="false" aria-controls="primary-nav" aria-label="Åbn navigation">
+             &#9776;
+            </button>
+
+            <nav id="primary-nav" class="navbar" role="navigation" aria-label="Primær navigation">
+                <a href="index.html" aria-current="page">Forside</a>
+                <a href="om.html">Om tøjindustrien</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+
+         </div>
+      </header>
+
+<main id="maincontent" tabindex="-1">
+    <section class="hero">
+        <img src="img/tøjaffald.jpg" alt="Tøj som affald">
+    </section>
+
+    <p class="kontakt-tekst">Har du spørgsmål til et kursus eller blot en kommentar til os, så brug endelig kontaktformularen herunder. 
+        Vi svarer indenfor 2 hverdage. 
+    </p>
+
+     <!--Kontaktform - hovedindhold--> 
+
+     <section class="kontaktform" aria-labelledby="kontakt-heading">
+        <h2>Kontakt os</h2>
+
+        <form>
+            <label class="visually-hidden" for="navn">Navn</label>
+            <input id="navn" type="text" placeholder="Navn" required>
+
+            <label class="visually-hidden" for="mail">E-mail</label>
+            <input id="mail" type="email" placeholder="E-mail">
+
+            <label class="visually-hidden" for="tel">Telefon</label>
+            <input id="tel" type="tel" placeholder="Telefon">
+
+            <!-- Dropdown -->
+             <div class="custom-select">
+                <label for="By">Hvis dit spørgsmål omhandler et kursus, så vælg venligst hvilken by, kurset afholdes i:</label>
+                <select id="By">
+                    <option value="0" selected="true" disabled>Vælg by</option>
+                    <option value="1">København</option>
+                    <option value="2">Aarhus</option>
+                    <option value="3">Silkeborg</option>
+                    <option value="4">Odense</option>
+                    <option value="5">Aalborg</option>
+                </select>
+                </div>
+
+
+                <label class="visually-hidden" for="besked">Besked</label>
+                <textarea id="besked" cols="30" rows="10" placeholder="Skriv din besked her"></textarea>
+
+                <fieldset>
+                    <legend>Må vi kontakte dig på telefon?</legend>
+
+                    <input id="ja" type="radio" name="kontakt">
+                    <label for="ja">Ja</label>
+
+                    <input id="nej" type="radio" name="kontakt">
+                    <label for="nej">Nej</label>
+                </fieldset>
+
+                <input type="submit" name="submit" value="Send besked">
+
+        </form>
+        </section>
+       
+    </main>
+
+<!-- FOOTER -->
+
+    <footer class="site-footer">
+    <div class="footer-content">
+
+        <address>
+            <strong>Tråd for tråd</strong><br>
+            Tøjvænget 3<br>
+            7680 Trøjerup<br>
+            Danmark
+        </address>
+
+
+    <div class="footer-icons">
+      <img src="img/FB.png" alt="Facebook logo">
+      <img src="img/IG.png" alt="Instagram logo">
+      <img src="img/Twitter.png" alt="Twitter logo">
+    </div>
+
+  </div>
+</footer>
+
+<script>
+(function(){
+  const btn = document.getElementById('menu-toggle');
+  const nav = document.getElementById('primary-nav');
+
+  if (!btn || !nav) return;
+
+  btn.addEventListener('click', function () {
+    const expanded = this.getAttribute('aria-expanded') === 'true';
+    this.setAttribute('aria-expanded', String(!expanded));
+    nav.classList.toggle('open');
+
+    if (!expanded) {
+      const firstLink = nav.querySelector('a');
+      if (firstLink) firstLink.focus();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+  });
+
+
+  document.addEventListener('click', function (e) {
+    if (!nav.classList.contains('open')) return;
+    if (e.target === btn || nav.contains(e.target)) return;
+    nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="index">
+
+<a class="skip-link visually-hidden" href="#maincontent">Hop til indhold</a>
+
+
+    <!--Header med logo, hamburger menu og side titel-->
+     <header class="site-header">
+        <div class="header-container">
+        <img src="img/logo-gennemsigtig.png" alt="Virksomhedslogo" class="site-logo">
+        <h1 class="site-name">
+            <a href="index.html">Tråd for Tråd</a>
+        </h1>
+
+        <!-- Hamburger menu -->
+
+            <button id="menu-toggle" class="menu-icon" aria-expanded="false" aria-controls="primary-nav" aria-label="Åbn navigation">
+             &#9776;
+            </button>
+
+            <nav id="primary-nav" class="navbar" role="navigation" aria-label="Primær navigation">
+                <a href="index.html" aria-current="page">Forside</a>
+                <a href="om.html">Om tøjindustrien</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+
+         </div>
+      </header>
+
+<main id="maincontent">    
+
+      <section class="hero">
+        <img src="img/tøjaffald.jpg" alt="Tøj som affald">
+    </section>
+
+    <h1 class="h1-index">Hvor meget ved du egentlig om tøjindustriens påvirkning på miljøet?</h1>
+    
+    <div class="center-btn">
+        <a href="#" class="btn">Test din viden</a>
+    </div>
+
+    <!-- "bokse" med billede, tekst og link -->
+
+    <div class="container-wrapper">
+
+        <div class="info-box">
+            <img src="img/toej-smidt-ud-og-braendt-alicante-spanien.jpg" alt="Tøj, der bliver smidt ud for at blive brændt">
+            <p>Hvert år bliver der smidt millioner af tøjstykker ud. Det kan vi gøre bedre</p>
+            <a href="om.html">Se hvad du kan gøre</a>
+        </div>
+
+    <div class="info-box">
+            <img src="img/nytliv03.webp" alt="Tøj, der er blevet repareret for nyt liv">
+            <p>Lær hvordan du kan forlænge dit tøjs levetid</p>
+            <a href="#">Find et kursus nær dig</a>
+        </div>
+
+</div>
+
+</main>
+    
+<!-- FOOTER -->
+
+    <footer class="site-footer">
+    <div class="footer-content">
+
+    <address>
+      <strong>Tråd for tråd</strong><br>
+      Tøjvænget 3<br>
+      7680 Trøjerup<br>
+      Danmark
+    </address>
+
+    <div class="footer-icons">
+      <img src="img/FB.png" alt="Facebook logo">
+      <img src="img/IG.png" alt="Instagram logo">
+      <img src="img/Twitter.png" alt="Twitter logo">
+    </div>
+
+  </div>
+</footer>
+
+<script>
+(function(){
+  const btn = document.getElementById('menu-toggle');
+  const nav = document.getElementById('primary-nav');
+
+  if (!btn || !nav) return;
+
+ 
+  btn.addEventListener('click', function () {
+    const expanded = this.getAttribute('aria-expanded') === 'true';
+    this.setAttribute('aria-expanded', String(!expanded));
+    nav.classList.toggle('open');
+
+    if (!expanded) {
+      const firstLink = nav.querySelector('a');
+      if (firstLink) firstLink.focus();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!nav.classList.contains('open')) return;
+    if (e.target === btn || nav.contains(e.target)) return;
+    nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  });
+})();
+</script>
+
+
+</body>
+</html>

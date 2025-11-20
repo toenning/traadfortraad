@@ -1,0 +1,484 @@
+/*Generel styling*/
+
+* { /*alt på siden bliver påvirket*/
+	box-sizing: border-box; /*Padding og border inkluderes i bredde og højde*/
+}
+
+body {
+	font-family: Arial, Helvetica, sans-serif;
+	margin: 0 0 5em 0; /*Resetting af margin i hele bodyen + tilføjer luft under kontaktformular*/
+    background-color: #e9e4db;
+}
+
+h1, h2, h3, h4, h5, h6{
+	font-family: Segoe, "Segoe UI", "DejaVu Sans", "Trebuchet MS", Verdana, sans-serif;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #4c4c4c;
+  color: #e9e4db;
+  padding: 0.5rem 1rem;
+  z-index: 9999;
+  transform: translateY(-120%);
+  transition: transform .15s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid #a47c48;
+}
+
+
+
+/*Styling af header*/
+    
+  .site-header {
+  background: #7b8c6f; 
+  padding: 0.2rem;
+  color: #e9e4db; 
+  position: relative;
+  z-index: 2000;
+  }
+
+    /* Flex-container til at placere elementerne side om side */
+        .header-container {
+          display: flex;                  
+          align-items: center;            
+          justify-content: space-between; 
+          gap: 20px;                      
+          padding: 0 1em;
+          }
+
+   /* Logo */
+        .site-logo {
+          height: 100px;     
+          width: auto;      
+          }
+
+   /* Navigation */
+        .navbar a {
+          margin-left: 15px;
+          text-decoration: none;
+          color: #e9e4db;
+          font-weight: bold;
+        }
+
+        .navbar a:hover {
+  color: #4c4c4c; 
+  transition: 0.3s; 
+}
+
+        .site-name a {
+  color: inherit;        
+  text-decoration: none; 
+}
+
+
+/* --- Hamburger-menu styling --- */
+
+
+/* Hamburger ikon */
+.menu-icon {
+  font-size: 28px;
+  cursor: pointer;
+  display: none; 
+}
+
+/* Mobil-visning */
+@media (max-width: 768px) {
+  /* Skjul menuen som standard */
+   .navbar {
+    display: none;
+    flex-direction: column;
+    background: #7b8c6f;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 200px;
+    padding: 1rem;
+    z-index: 2100;
+  }
+
+.navbar.open {
+    display: flex;
+  }
+
+
+  .navbar a {
+    color: #e9e4db;
+    margin: 10px 0;
+  }
+
+  /* Vis hamburger-ikonet */
+  .menu-icon {
+    display: block;
+    background: transparent;
+    border: none;
+    color: #e9e4db;
+    font-size: 28px;
+  }
+
+}
+          
+/*Hero-billedet - ens for alle sider */
+.hero {
+  height: 40vh; 
+  overflow: hidden;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  
+  display: block;     
+}
+
+/* INDEX SIDE */
+
+.h1-index{
+    text-align: center;
+    color: #4c4c4c;
+    padding: 0em 2em;
+}
+
+@media (max-width: 768px) {
+
+  .h1-index {
+    padding: 0.5em 1em;   
+    text-align: left;
+  }
+}
+
+.btn {
+  display: inline-block;        
+  background-color: #7b8c6f;    
+  color: #e9e4db;               
+  padding: 0.6rem 1.2rem;      
+  text-decoration: none;        
+  border-radius: 4px;           
+  font-weight: bold;
+  transition: 0.3s;             
+}
+
+.btn:hover {
+  background-color: #6a7b60;    
+}
+
+.center-btn {
+  text-align: center; 
+}
+
+.container-wrapper {
+  display: flex;
+  gap: 2rem;            
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.info-box {
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  flex: 1;              
+  max-width: 400px;     
+}
+
+@media (max-width: 768px) {
+  .container-wrapper {
+    flex-direction: column;   
+    align-items: center;
+  }
+}
+
+.info-box img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;    
+  border-radius: 50%;   
+  margin-bottom: 1rem;
+}
+
+.info-box a {
+  display: inline-block;
+  margin-top: 1rem;
+  text-decoration: none;
+  color: #a47c48;   
+  font-weight: bold;
+}
+
+.info-box a:hover {
+  color: #8f6733;
+}
+
+/* OM SIDE */
+
+.h1-om {
+    text-align: center;
+    color: #4c4c4c;
+    padding: 0em 2em;
+}
+
+.om-tekst{
+    text-align: center;
+    color: #4c4c4c;
+    padding: 0.5em 5em;
+}
+
+.img-om{
+    display: block;        
+    margin: 0 auto;        
+    padding: 0em 4em;
+    width: 100%;
+    height: auto;
+}
+
+.om h2{
+    text-align: center;
+    color: #4c4c4c;
+    padding: 0em 2em;
+    font-style: italic;
+}
+
+.container-wrapper-om {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center; 
+  padding: 2rem 10rem 2rem 4rem;
+}
+
+.om-img img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.om-text {
+  max-width: 400px;
+  text-align: left;  
+}
+
+.om-text a {
+  display: inline-block;
+  margin-top: 1rem;
+  text-decoration: none;
+  color: #a47c48;
+  font-weight: bold;
+}
+
+.om-text a:hover {
+  color: #8f6733;
+}
+
+
+@media (max-width: 768px) {
+  .container-wrapper-om {
+    flex-direction: column;   
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-wrapper-om {
+    flex-direction: column;
+    text-align: center;
+  }
+
+}
+
+/* --- MOBILT DESIGN TIL OM-SIDEN --- */
+@media (max-width: 768px) {
+
+ 
+  .om-tekst {
+    padding: 0.5em 1em;   
+    text-align: left;
+  }
+
+  .img-om {
+    padding: 0;           
+    width: 100%;
+  }
+
+  .container-wrapper-om {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem; 
+    text-align: center;
+  }
+
+  .om-img img {
+    width: 250px;
+    height: 250px;        
+  }
+  
+  .om-text {
+    max-width: 100%;      
+    text-align: center;
+    padding: 0 1em;
+  }
+}
+
+
+/* KONTAKT SIDE */
+
+.kontakt-tekst {
+	text-align: center;
+	font-size: 1.2rem;
+	padding: 0 2em;
+}     
+
+
+.kontakt-tekst{
+	font-weight: 200;
+	font-size: 20px;
+}
+
+.kontakt h1{
+	color: #e9e4db;
+}
+
+@media (max-width: 768px) {
+
+  .kontakt-tekst {
+    padding: 0.5em 1em;   
+    text-align: left;
+  }
+}
+
+/*Kontaktform*/
+
+.kontaktform {
+  border-radius: 8px;
+  background-color: #7b8c6f;
+  padding: 1.6rem;
+  width: 90%;
+  max-width: 700px;    
+  margin: 1.5rem auto; 
+  box-sizing: border-box;
+}
+
+.kontaktform form {
+  width: 100%;
+}
+
+.kontaktform button[type="submit"],
+.kontaktform input[type="submit"] {
+  background-color: #e9e4db;
+  color: #4c4c4c;
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  width: auto; 
+}
+
+input[type=text], input[type=email], input[type=tel], select, textarea{
+    width: 100%;
+    padding: 1em;
+    border: 1px solid #e9e4db;
+    border-radius: 4px;
+    margin-top: 0.5em;
+    margin-bottom: 1em;
+	background-color: #e9e4db;
+}
+
+select, input[type=checkbox], input[type=radio], input[type=submit]{
+    cursor: pointer;
+}
+
+fieldset{
+    border-color: #e9e4db;
+    border-style: dotted; 
+    margin-bottom: 0.8em;
+}
+
+input[type=checkbox]{
+    margin: 0.8em 0;
+}
+
+input[type=submit]{
+    background-color: #e9e4db;
+    color: #4c4c4c;
+    padding: 0.8em 1.5em;
+    border: none;
+    border-radius: 4px;
+    width: 100%;
+    font-size: 18px;
+}
+input[type=submit]:hover{
+	background-color: #a47c48;
+}
+
+::placeholder{
+	color: #a47c48;
+}
+
+/* Footer */
+.site-footer {
+  background-color: #7B8C6F;
+  color: #e9e4db;
+  padding: 1.5rem 1rem;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between; 
+  align-items: flex-end; 
+}
+
+address {
+  font-style: normal; 
+  line-height: 1.4;
+}
+
+/* Ikonerne */
+.footer-icons img {
+  width: 40px;    
+  height: auto;
+  margin-left: 10px;
+}
+
+@media (max-width: 600px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+ 
+
+/*Andre style elementer*/
+
+.visually-hidden{ /*WCAG defineret class som fjerner element fra skærm, men som stadig kan læses af skærmlæseren*/
+	border: 0;
+	clip: rect(0 0 0 0);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+}
+
+
+/*Responsiv tilpasning*/
+
+@media only screen and (max-width: 850px){
+	main{
+		width: 100% !important;
+	}
+	body{
+		margin: 0;
+	}
+	header{
+		margin-bottom: 0;
+	}
+}
